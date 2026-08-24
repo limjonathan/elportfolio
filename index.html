@@ -15,6 +15,17 @@
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/redesign.css">
+
+  <!-- Theme bootstrap: runs before paint to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
 </head>
 <body>
 
@@ -78,7 +89,7 @@
        ======================================================================== -->
   <header class="header">
     <div class="container header__container">
-      <a href="#" class="header__logo" aria-label="Emily Lim Portfolio Home">
+      <a href="#" class="header__logo">
         <span class="header__logo-name">Emily Lim</span>
         <span class="header__logo-title">Legal Administration</span>
       </a>
@@ -94,6 +105,12 @@
         </ul>
       </nav>
       
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/><g><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g></svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
       <!-- Mobile Menu Hamburger Button -->
       <button class="header__mobile-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
         <span class="header__hamburger"></span>
@@ -138,29 +155,55 @@
           </div>
         </div>
       </div>
-      <a href="#about" class="hero__scroll-down" aria-label="Scroll down to About section">
+      <a href="#about" class="hero__scroll-down" aria-label="Explore Portfolio — scroll down to About section">
         <span>Explore Portfolio</span>
         <svg class="icon"><use href="#icon-chevron-down"></use></svg>
       </a>
     </section>
+
+    <!-- Practice-area marquee strip (pure CSS animation) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">Corporate Law</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Civil Litigation</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Court Proceedings</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Immigration Law</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Legal Compliance</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Criminal Law</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Document Preparation</span><span class="marquee__sep">&bull;</span>
+        <!-- duplicate set for seamless loop -->
+        <span class="marquee__item">Corporate Law</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Civil Litigation</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Court Proceedings</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Immigration Law</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Legal Compliance</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Criminal Law</span><span class="marquee__sep">&bull;</span>
+        <span class="marquee__item">Document Preparation</span><span class="marquee__sep">&bull;</span>
+      </div>
+    </div>
 
     <!-- ========================================================================
          2. BIO / ABOUT SECTION & CUSTOM LEGAL EMBLEM
          ======================================================================== -->
     <section id="about" class="about section-padding">
       <div class="container about__container">
-        <!-- Left Side: Bespoke Legal Emblem Placeholder -->
+        <!-- Left Side: Editorial Portrait in Parallax Gold Frame -->
         <div class="about__media">
-          <div class="emblem" aria-label="Emily Lim Custom Legal Heraldry and Credentials Logo" role="img">
-            <div class="emblem__ring-outer"></div>
-            <div class="emblem__ring-inner"></div>
-            <div class="emblem__center">
-              <svg class="emblem__scales"><use href="#icon-scales"></use></svg>
-              <span class="emblem__initials">EL</span>
-              <span class="emblem__sub">EST. 2019</span>
-              <span class="emblem__stars">&starf; &starf; &starf;</span>
+          <div class="portrait-frame" data-parallax>
+            <img
+              src="assets/images/emily-portrait.webp"
+              alt="Emily Lim, Legal Administrative Assistant, standing in a law firm library"
+              class="portrait-frame__image"
+              width="800"
+              height="1169"
+              loading="eager"
+              decoding="async"
+            >
+            <div class="portrait-frame__border" aria-hidden="true"></div>
+            <div class="portrait-frame__badge" aria-hidden="true">
+              <span class="portrait-frame__badge-initials">EL</span>
+              <span class="portrait-frame__badge-sub">EST. 2019</span>
             </div>
-            <div class="emblem__tag">LEGAL EXCELLENCE</div>
           </div>
         </div>
         
@@ -186,7 +229,7 @@
             </li>
             <li>
               <span class="about__highlight-number">15+</span>
-              <span class="about__highlight-label">Core Core Legal Skills</span>
+              <span class="about__highlight-label">Core Legal Skills</span>
             </li>
             <li>
               <span class="about__highlight-number">100%</span>
@@ -208,8 +251,9 @@
         </div>
         
         <div class="timeline-container">
-          <!-- Central Line -->
+          <!-- Central Line + Scroll-Drawn Progress -->
           <div class="timeline-line"></div>
+          <div class="timeline-progress" aria-hidden="true"></div>
           
           <!-- Timeline Card 1 -->
           <div class="timeline-item timeline-item--left">
@@ -485,11 +529,11 @@
             To coordinate, consult on hiring opportunities, or request legal administrative support details, please submit a formal inquiry via this secure desk portal.
           </p>
           
-          <div class="contact__methods" role="address">
+          <div class="contact__methods">
             <div class="contact-method-card">
               <svg class="contact-method-card__icon"><use href="#icon-mappin"></use></svg>
               <div>
-                <h4 class="contact-method-card__label">Location</h4>
+                <h3 class="contact-method-card__label">Location</h3>
                 <p class="contact-method-card__val">Philadelphia, Pennsylvania, US</p>
               </div>
             </div>
@@ -497,7 +541,7 @@
             <div class="contact-method-card">
               <svg class="contact-method-card__icon"><use href="#icon-mail"></use></svg>
               <div>
-                <h4 class="contact-method-card__label">Email Coordination</h4>
+                <h3 class="contact-method-card__label">Email Coordination</h3>
                 <p class="contact-method-card__val"><a href="mailto:emily.lim.laa@gmail.com" class="link-styled">emily.lim.laa@gmail.com</a></p>
               </div>
             </div>
@@ -505,7 +549,7 @@
             <div class="contact-method-card">
               <svg class="contact-method-card__icon"><use href="#icon-linkedin"></use></svg>
               <div>
-                <h4 class="contact-method-card__label">LinkedIn Profile</h4>
+                <h3 class="contact-method-card__label">LinkedIn Profile</h3>
                 <p class="contact-method-card__val"><a href="https://linkedin.com/in/emily-lim" target="_blank" rel="noopener" class="link-styled">linkedin.com/in/emily-lim</a></p>
               </div>
             </div>
@@ -595,7 +639,12 @@
     </div>
   </footer>
 
+  <!-- GSAP motion layer (all plugins now free) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <!-- Scripts -->
-  <script src="js/app.js"></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>

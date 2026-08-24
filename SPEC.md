@@ -1,5 +1,9 @@
 # Spec: Emily Lim - Professional Legal Portfolio
 
+> **2026-08 Redesign note:** This spec was updated for the "Editorial Luxe"
+> redesign. Original palette/typography retained; motion system, dark theme,
+> and generated imagery added. See CHANGELOG.md and AGENTS.md for details.
+
 ## Objective
 To build an ultra-premium, highly polished personal portfolio website for **Emily Lim**, a Legal Administrative Assistant (LAA) based in Philadelphia, PA. The site will highlight her extensive expertise in corporate law, civil litigation, court proceedings, and immigration law, along with her academic foundation in Criminal Justice from Temple University. 
 
@@ -23,11 +27,23 @@ To avoid the generic "AI aesthetic" (such as neon-purple gradients, generic card
 - **Headings (Serif):** `Playfair Display` or `Cinzel` (Google Fonts) – classic, elegant, literary, and evocative of traditional legal and academic documents.
 - **Body & Controls (Sans-Serif):** `Inter` or `Montserrat` (Google Fonts) – clean, highly readable, and professional.
 
-### Motion & Micro-interactions
-- Soft scroll-linked fading animations.
-- Elegant gold underline transitions on navigations and headers.
-- Interactive chronological career timeline with subtle hover highlights.
-- Categorized Skills Filter with smooth grid rearrangements (no jarring jumps).
+### Motion & Micro-interactions (redesign)
+- GSAP 3.13 (CDN, no build step): SplitText hero reveal, ScrollTrigger batch
+  section reveals, scrub-drawn timeline progress line, Flip-animated skills
+  filter reflow, magnetic CTAs, portrait parallax.
+- All motion gated behind `prefers-reduced-motion` (static fallbacks).
+- CSS transitions on transform/opacity are forbidden on GSAP-animated targets
+  (see AGENTS.md gotcha #1); hover polish keeps color/shadow transitions only.
+
+## Theme System (redesign)
+- Light (default): navy `#0E1B2F` + champagne gold `#C5A880` + cream `#FBFBF9`.
+- Dark: midnight navy surfaces `#0B1422`/`#111F33`, ivory `#EAE2D0` headings,
+  brightened gold. Toggle in header, persisted, system-aware, FOUC-guarded.
+- Hero, contact section, and footer stay deep navy in both themes (pinned).
+
+## Imagery (redesign)
+- Portrait and architectural texture generated locally via ComfyUI
+  (DreamShaperXL Lightning), stored as optimized WebP in `assets/images/`.
 
 ---
 

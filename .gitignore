@@ -1,0 +1,6 @@
+# AI session artifacts (never commit)
+repomix-output.xml
+graphify-out/
+
+# Raw generation masters (webp versions are shipped)
+assets/images/*.png
