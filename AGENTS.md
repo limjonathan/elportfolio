@@ -10,11 +10,17 @@ motion layer (CDN, all plugins free).
 index.html          # semantic single-page structure + inline SVG icon sprite
 css/style.css       # original design system (tokens, base, components)
 css/redesign.css    # "Editorial Luxe" redesign layer (dark theme, motion polish,
-                    #   marquee, portrait frame, timeline progress, GSAP guards)
-js/app.js           # theme manager + GSAP motion + skills Flip filter + form validation
+                    #   marquee, portrait frame, timeline progress, method section,
+                    #   focus visibility, GSAP guards)
+js/app.js           # theme manager + GSAP motion + scrollspy + drawer focus/
+                    #   Escape handling + skills Flip filter + form validation
 assets/images/      # ComfyUI-generated portrait + texture (webp, optimized)
 SPEC.md / PLAN.md   # original spec and plan
 ```
+
+## Sections
+Hero → marquee → About → **Method** (`#method`, case-file workflow) →
+Experience timeline → Skills → Education → Contact → Footer.
 
 ## Commands
 - Dev: `python3 -m http.server 8000` from project root
@@ -46,6 +52,15 @@ SPEC.md / PLAN.md   # original spec and plan
 4. **Hero timeline must be created inside `document.fonts.ready.then()`** —
    Playfair Display metrics change line breaks; splitting before font load
    misplaces chars.
+5. **Never use `transform` for static layout offsets on animated elements.**
+   The method section's stair-step uses `margin-top` so GSAP can own `y`.
+6. **Fixed-colour surfaces must pin their own text colours.** The scrolled
+   header, contact section, and footer are navy in both themes; letting them
+   inherit `--color-bg-base` inverts them to dark-on-dark. Same for
+   `visibility:hidden` containers: focus() only works after the reveal
+   transition has started, so defer it (~80ms) and re-check state.
+7. **Nav capacity:** six links need ~1000px. Below 991px the drawer takes over;
+   shrinking type instead causes the wordmark to wrap to three lines.
 
 ## Conventions
 - No raw hex in component styles — resolve through CSS variables (SPEC rule).

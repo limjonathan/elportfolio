@@ -70,6 +70,20 @@
     mobileNav.setAttribute('aria-hidden', String(isExpanded));
     mobileNav.classList.toggle('active');
     document.body.classList.toggle('no-scroll');
+
+    // Move focus into the drawer on open, return it to the trigger on close.
+    if (isExpanded) {
+      mobileToggle.focus();
+    } else {
+      // The drawer transitions from visibility:hidden; the element is only
+      // focusable once that transition has started, so defer one tick and
+      // re-check that the drawer is still open.
+      window.setTimeout(function () {
+        if (!mobileNav.classList.contains('active')) return;
+        var firstLink = mobileNav.querySelector('.mobile-nav__link');
+        if (firstLink) firstLink.focus();
+      }, 80);
+    }
   }
 
   if (mobileToggle && mobileNav) {
@@ -78,6 +92,32 @@
       link.addEventListener('click', function () {
         if (mobileNav.classList.contains('active')) toggleMobileMenu();
       });
+    });
+
+    // Escape closes the drawer; Tab is trapped inside it while open.
+    document.addEventListener('keydown', function (e) {
+      if (!mobileNav.classList.contains('active')) return;
+
+      if (e.key === 'Escape') {
+        toggleMobileMenu();
+        return;
+      }
+
+      if (e.key !== 'Tab') return;
+
+      var focusables = mobileNav.querySelectorAll('a[href]');
+      if (!focusables.length) return;
+
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     });
   }
 
@@ -92,6 +132,45 @@
   }
   window.addEventListener('scroll', handleHeaderScroll, { passive: true });
   handleHeaderScroll();
+
+  /* ======================================================================
+     3b. SCROLLSPY — mark the section currently in view (aria-current)
+     ====================================================================== */
+  var navPairs = Array.prototype.slice.call(document.querySelectorAll('.header__nav-link'))
+    .map(function (link) {
+      var id = (link.getAttribute('href') || '').replace('#', '');
+      return { link: link, section: id ? document.getElementById(id) : null };
+    })
+    .filter(function (pair) { return pair.section; });
+
+  function updateScrollSpy() {
+    var marker = 140;
+    var current = null;
+
+    navPairs.forEach(function (pair) {
+      var rect = pair.section.getBoundingClientRect();
+      if (rect.top <= marker && rect.bottom > marker) current = pair;
+    });
+
+    navPairs.forEach(function (pair) {
+      if (pair === current) pair.link.setAttribute('aria-current', 'true');
+      else pair.link.removeAttribute('aria-current');
+    });
+  }
+
+  if (navPairs.length) {
+    var spyQueued = false;
+    window.addEventListener('scroll', function () {
+      if (spyQueued) return;
+      spyQueued = true;
+      window.requestAnimationFrame(function () {
+        updateScrollSpy();
+        spyQueued = false;
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollSpy, { passive: true });
+    updateScrollSpy();
+  }
 
   /* ======================================================================
      4. GSAP MOTION LAYER
@@ -128,6 +207,7 @@
         '.about__para',
         '.about__highlights',
         '.portrait-frame',
+        '.method__stage',
         '.education__card',
         '.education__context',
         '.contact__info',

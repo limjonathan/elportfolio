@@ -42,3 +42,47 @@
   theme toggle round-trip; no horizontal overflow at 320/375/1440px;
   reduced-motion static fallback confirmed; timeline progress scrub + card
   reveals confirmed at scroll.
+
+## 2026-10-20 — Removed obsolete graphify artifacts
+
+- Deleted the generated graphify-out artifact after purging graphify tooling.
+
+## 2026-12-10 — Storytelling, performance, and accessibility pass
+
+### Added
+- New section: **"How I Support Legal Teams"** (`#method`) — the four-stage
+  case-file workflow (intake → preparation → filing → court readiness) with
+  real, role-specific detail. Ordered `<ol>`, folder-tab labels, stair-stepped
+  columns on desktop, 2-up on tablet, stacked on mobile.
+- Nav entry "Method" in desktop and mobile navigation.
+- Scrollspy: the section in view is marked with `aria-current="true"` and
+  shows a persistent gold underline.
+- Explicit `:focus-visible` styling (2px gold outline, 3px offset) across all
+  interactive elements, with a brighter gold on dark surfaces (WCAG 2.2
+  SC 2.4.13).
+- Mobile drawer focus management: focus moves to the first nav link on open,
+  Tab is trapped inside the drawer, Escape closes it and returns focus to the
+  hamburger, re-checked after the visibility transition.
+- Resource hints: preconnect to fonts.googleapis.com, fonts.gstatic.com and
+  cdn.jsdelivr.net.
+- New `--color-surface-alt` token (light/dark) for section tone rhythm.
+
+### Changed
+- Desktop navigation breakpoint raised 768px → 991px: six links no longer fit
+  in the 769–991px band (logo wrapped to three lines, "Inquiry Desk" broke).
+- Wordmark pinned to `nowrap`.
+- Portrait image now `loading="lazy"` (below the fold; it is not the LCP).
+
+### Fixed
+- Dark-mode scrolled header: nav links, logo subtitle and hamburger used
+  `--color-bg-base`, which inverts to dark navy — i.e. invisible on the dark
+  header. Pinned to cream on that fixed surface.
+
+### Verification
+- Lighthouse: Accessibility 100, Performance 97, Best-Practices 100, SEO 100.
+- Playwright QA: zero console errors; nav fits at 992/1024/1100/1440 with no
+  logo/nav overlap; drawer at 800px; scrollspy reports "Method" in view;
+  drawer focus lands on "About", Tab advances to "Method", Escape closes and
+  restores focus to the toggle; no horizontal overflow at 320px; method
+  section verified in light and dark at 1440, tablet 2-up at 800, stacked at
+  375.

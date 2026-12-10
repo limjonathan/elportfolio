@@ -29,10 +29,16 @@
   --color-bg-card: #111F33;
   --color-text-main: #E6E1D6;
   --color-text-muted: #9AA6B8;
+  --color-surface-alt: #091120;
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Alternate surface for section rhythm (a tone step, not a border) */
+:root {
+  --color-surface-alt: #F3F1EA;
 }
 
 :root[data-theme="dark"] ::-webkit-scrollbar-track {
@@ -105,6 +111,22 @@
 }
 :root[data-theme="dark"] .mobile-nav {
   background-color: #070F1A;
+}
+
+/* Scrolled header is a fixed navy surface in both themes: pin its text to
+   cream (theme tokens would invert to dark-on-dark). */
+:root[data-theme="dark"] .header--scrolled .header__logo-title,
+:root[data-theme="dark"] .header--scrolled .header__nav-link {
+  color: #FBFBF9;
+}
+:root[data-theme="dark"] .header--scrolled .header__nav-link:hover,
+:root[data-theme="dark"] .header--scrolled .header__nav-link[aria-current="true"] {
+  color: var(--color-secondary-bright);
+}
+:root[data-theme="dark"] .header--scrolled .header__hamburger,
+:root[data-theme="dark"] .header--scrolled .header__hamburger::before,
+:root[data-theme="dark"] .header--scrolled .header__hamburger::after {
+  background-color: #FBFBF9;
 }
 
 /* Hero stays deep navy in both themes */
@@ -361,6 +383,136 @@
 }
 
 /* ========================================================================
+   6b. CASE-FILE METHOD ("How I Support Legal Teams")
+   Four ordered stages. Stepped with margin (never transform) so GSAP can
+   animate y freely without fighting a static offset.
+   ======================================================================== */
+.method {
+  background-color: var(--color-surface-alt);
+}
+
+.method__intro {
+  max-width: 62ch;
+  margin-bottom: var(--space-12);
+}
+
+.method__lede {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-4);
+}
+
+.method__track {
+  list-style: none;
+  display: grid;
+  gap: var(--space-6);
+  counter-reset: none;
+}
+
+.method__stage {
+  background-color: var(--color-bg-card);
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.method__tab {
+  display: inline-block;
+  background-color: var(--color-secondary-bright);
+  color: #0E1B2F;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 14px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin-bottom: var(--space-4);
+}
+
+.method__title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-3);
+  line-height: 1.3;
+}
+
+.method__desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+.method__points {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.method__points li {
+  position: relative;
+  padding-left: var(--space-4);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.method__points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+}
+
+/* Stair-step the columns on wide screens: the sequence reads as progress */
+@media (min-width: 900px) {
+  .method__track {
+    grid-template-columns: repeat(4, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+  .method__stage:nth-child(2) { margin-top: 1.5rem; }
+  .method__stage:nth-child(3) { margin-top: 3rem; }
+  .method__stage:nth-child(4) { margin-top: 4.5rem; }
+}
+
+@media (min-width: 620px) and (max-width: 899px) {
+  .method__track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================================================
+   6c. FOCUS VISIBILITY (WCAG 2.2 SC 2.4.13 — 3:1 change, 2px)
+   ======================================================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+.hero a:focus-visible,
+.hero button:focus-visible,
+.contact a:focus-visible,
+.contact button:focus-visible,
+.footer a:focus-visible {
+  outline-color: var(--color-secondary-bright);
+}
+
+/* Current section in the primary nav */
+.header__nav-link[aria-current="true"] {
+  color: var(--color-secondary);
+}
+.header__nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ========================================================================
    7. MOTION POLISH
    ======================================================================== */
 /* GSAP conflict guard: CSS transitions on transform/opacity corrupt GSAP
@@ -433,6 +585,23 @@
   .hero__scroll-down {
     display: none;
   }
+}
+
+/* Six nav links no longer fit between 769px and 991px (logo wraps, "Inquiry
+   Desk" breaks): use the drawer across that band too. */
+@media (max-width: 991px) {
+  .header__nav {
+    display: none;
+  }
+  .header__mobile-toggle {
+    display: block;
+  }
+}
+
+/* The wordmark should never wrap to three lines */
+.header__logo-name,
+.header__logo-title {
+  white-space: nowrap;
 }
 
 /* ========================================================================

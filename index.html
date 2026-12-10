@@ -13,6 +13,11 @@
   <!-- Favicon placeholder (Uses SVG data URI for instant crisp loading) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23C5A880'%3E%3Cpath d='M12 2L1 21h22L12 2zm0 3.5L18.5 19H5.5L12 5.5z'/%3E%3C/svg%3E">
   
+  <!-- Resource hints: fonts + GSAP CDN open connections earlier -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/redesign.css">
@@ -98,6 +103,7 @@
       <nav class="header__nav" aria-label="Primary Navigation">
         <ul class="header__nav-list">
           <li><a href="#about" class="header__nav-link">About</a></li>
+          <li><a href="#method" class="header__nav-link">Method</a></li>
           <li><a href="#experience" class="header__nav-link">Experience</a></li>
           <li><a href="#skills" class="header__nav-link">Skills</a></li>
           <li><a href="#education" class="header__nav-link">Education</a></li>
@@ -123,6 +129,7 @@
     <nav class="mobile-nav__navigation" aria-label="Mobile Navigation">
       <ul class="mobile-nav__list">
         <li><a href="#about" class="mobile-nav__link">About</a></li>
+        <li><a href="#method" class="mobile-nav__link">Method</a></li>
         <li><a href="#experience" class="mobile-nav__link">Experience</a></li>
         <li><a href="#skills" class="mobile-nav__link">Skills</a></li>
         <li><a href="#education" class="mobile-nav__link">Education</a></li>
@@ -196,7 +203,7 @@
               class="portrait-frame__image"
               width="800"
               height="1169"
-              loading="eager"
+              loading="lazy"
               decoding="async"
             >
             <div class="portrait-frame__border" aria-hidden="true"></div>
@@ -237,6 +244,82 @@
             </li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         2b. HOW I SUPPORT LEGAL TEAMS / CASE-FILE METHOD
+         ======================================================================== -->
+    <section id="method" class="method section-padding">
+      <div class="container">
+        <div class="method__intro">
+          <div class="section-title text-left">
+            <h2>How I Support Legal Teams</h2>
+          </div>
+          <p class="method__lede">
+            A matter moves through four stages, and administrative weakness at any one of them shows up
+            in front of a judge. This is the sequence I run at every firm, from the intake file to the
+            morning of a hearing.
+          </p>
+        </div>
+
+        <ol class="method__track">
+          <li class="method__stage">
+            <span class="method__tab">Intake</span>
+            <h3 class="method__title">Client &amp; case intake</h3>
+            <p class="method__desc">
+              Opening a file an attorney can trust at first read: intake paperwork, matter numbers, and
+              the correspondence trail in one place.
+            </p>
+            <ul class="method__points">
+              <li>Client intake forms and translated procedure explanations</li>
+              <li>Engagement files and matter numbering</li>
+              <li>Interpreter and family-adjustment coordination</li>
+            </ul>
+          </li>
+
+          <li class="method__stage">
+            <span class="method__tab">Preparation</span>
+            <h3 class="method__title">Document preparation</h3>
+            <p class="method__desc">
+              Drafting to the court's format rather than to a template, so nothing comes back stamped
+              with a deficiency.
+            </p>
+            <ul class="method__points">
+              <li>Petitions, pleadings, motions, notices of appearance</li>
+              <li>USCIS packets and certificates of service</li>
+              <li>Exhibit binders, tables of authorities, affidavits</li>
+            </ul>
+          </li>
+
+          <li class="method__stage">
+            <span class="method__tab">Filing</span>
+            <h3 class="method__title">Filing &amp; calendaring</h3>
+            <p class="method__desc">
+              Deadlines are the part of the work that cannot slip once. Every filing is logged with its
+              statutory clock at the moment it leaves my desk.
+            </p>
+            <ul class="method__points">
+              <li>E-filing on ECF/PACER and state court portals</li>
+              <li>Statutory deadline calculation and docket control</li>
+              <li>Service lists and proof-of-service records</li>
+            </ul>
+          </li>
+
+          <li class="method__stage">
+            <span class="method__tab">Readiness</span>
+            <h3 class="method__title">Court &amp; trial readiness</h3>
+            <p class="method__desc">
+              The morning of a hearing is not the time to discover a missing index. Files are assembled
+              and audited before the week begins.
+            </p>
+            <ul class="method__points">
+              <li>Evidence indexes and trial-ready exhibit sets</li>
+              <li>Compliance audit against firm and court rules</li>
+              <li>Mentoring clerical staff on formatting standards</li>
+            </ul>
+          </li>
+        </ol>
       </div>
     </section>
 
